@@ -13,10 +13,10 @@ import {
   Github,
   Linkedin
 } from "lucide-react";
-import { Overview } from "../components/Overview";
-import { Experience } from "../components/Experience";
-import { Skills } from "../components/Skills";
-import { Education } from "../components/Education";
+import { Overview } from "@/components/Overview";
+import { Experience } from "@/components/Experience";
+import { Skills } from "@/components/Skills";
+import { Education } from "@/components/Education";
 import heroBg from "@assets/generated_images/abstract_blue_and_emerald_geometric_glassmorphism_background.png";
 
 type Tab = "overview" | "experience" | "skills" | "education";
