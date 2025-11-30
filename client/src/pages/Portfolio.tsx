@@ -8,21 +8,21 @@ import {
   Mail, 
   MapPin, 
   Car,
-  Award,
-  Clock,
-  Github,
-  Linkedin
+  LogOut
 } from "lucide-react";
 import { Overview } from "@/components/Overview";
 import { Experience } from "@/components/Experience";
 import { Skills } from "@/components/Skills";
 import { Education } from "@/components/Education";
+import { useAuth } from "@/hooks/useAuth";
+import { Button } from "@/components/ui/button";
 import heroBg from "@assets/generated_images/abstract_blue_and_emerald_geometric_glassmorphism_background.png";
 
 type Tab = "overview" | "experience" | "skills" | "education";
 
 export default function Portfolio() {
   const [activeTab, setActiveTab] = useState<Tab>("overview");
+  const { user } = useAuth();
 
   const tabVariants = {
     hidden: { opacity: 0, y: 10 },
@@ -83,21 +83,53 @@ export default function Portfolio() {
               </motion.div>
             </div>
 
-            {/* Quick Stats Cards */}
+            {/* Quick Stats Cards and User Info */}
             <motion.div 
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.4 }}
-              className="grid grid-cols-2 gap-4 w-full md:w-auto"
+              className="flex flex-col gap-4 w-full md:w-auto"
             >
-              <div className="bg-slate-800/50 backdrop-blur-md border border-slate-700 p-5 rounded-xl text-center hover:bg-slate-800/70 transition-colors">
-                <div className="text-4xl font-bold text-accent mb-1">10</div>
-                <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Distinctions</div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="bg-slate-800/50 backdrop-blur-md border border-slate-700 p-5 rounded-xl text-center hover:bg-slate-800/70 transition-colors">
+                  <div className="text-4xl font-bold text-accent mb-1">10</div>
+                  <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Distinctions</div>
+                </div>
+                <div className="bg-slate-800/50 backdrop-blur-md border border-slate-700 p-5 rounded-xl text-center hover:bg-slate-800/70 transition-colors">
+                  <div className="text-4xl font-bold text-primary mb-1">3+</div>
+                  <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Years Exp</div>
+                </div>
               </div>
-              <div className="bg-slate-800/50 backdrop-blur-md border border-slate-700 p-5 rounded-xl text-center hover:bg-slate-800/70 transition-colors">
-                <div className="text-4xl font-bold text-primary mb-1">3+</div>
-                <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Years Exp</div>
-              </div>
+              
+              {user && (
+                <div className="flex items-center justify-between gap-4 bg-slate-800/50 backdrop-blur-md border border-slate-700 px-4 py-3 rounded-xl">
+                  <div className="flex items-center gap-3">
+                    {user.profileImageUrl && (
+                      <img 
+                        src={user.profileImageUrl} 
+                        alt="Profile" 
+                        className="w-8 h-8 rounded-full object-cover"
+                        data-testid="img-user-avatar"
+                      />
+                    )}
+                    <span className="text-sm text-slate-300" data-testid="text-user-name">
+                      {user.firstName || user.email || "User"}
+                    </span>
+                  </div>
+                  <Button
+                    asChild
+                    variant="ghost"
+                    size="sm"
+                    className="text-slate-400 hover:text-white hover:bg-slate-700"
+                    data-testid="button-logout"
+                  >
+                    <a href="/api/logout">
+                      <LogOut className="w-4 h-4 mr-2" />
+                      Sign Out
+                    </a>
+                  </Button>
+                </div>
+              )}
             </motion.div>
           </div>
         </div>
