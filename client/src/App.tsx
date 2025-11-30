@@ -9,9 +9,13 @@ import Portfolio from "@/pages/Portfolio";
 import Landing from "@/pages/Landing";
 
 function Router() {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { isAuthenticated, isLoading, user } = useAuth();
 
-  if (isLoading) {
+  // Show loading only on first load when no cached data
+  const hasInitialData = user !== undefined;
+  const showLoading = isLoading && !hasInitialData;
+
+  if (showLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-900">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
